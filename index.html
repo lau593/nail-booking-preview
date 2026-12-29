@@ -801,7 +801,7 @@
         </div>
 
         <div class="field">
-          <label for="input-name">客人稱呼（選填，母須提供敏感個人資料）</label>
+          <label for="input-name">客人稱呼（選填，毋須提供敏感個人資料）</label>
           <input type="text" id="input-name" data-testid="input-name" placeholder="例：Kelly / Ms Chan" maxlength="30" />
         </div>
 
@@ -994,9 +994,9 @@
           id: "custom_quote",
           name: "來圖報價款甲（手繪花／暈染／法式／漸變等）",
           price: null,
-          priceLabel: "來圖報價",
-          subNote: "請預早傳參考圖",
-          desc: "官網歡迎來圖報價；預早提供參考圖以便美甲師準備及報價",
+          priceLabel: "來圖報價（需確認）",
+          subNote: "無固定價・請預早傳參考圖",
+          desc: "官網歡迎來圖報價；最終收費需美甲師看圖確認，預早傳圖以便備料",
           includesRemoval: false,
           allowExt: true
         }
@@ -1028,9 +1028,12 @@
       const elToast = document.getElementById("copy-toast");
       const elModal = document.getElementById("wa-modal");
       const elModalBubble = document.getElementById("wa-modal-bubble");
+      const elBtnSimWa = document.getElementById("btn-sim-wa");
+      const elBtnCopyMsg = document.getElementById("btn-copy-msg");
 
       function getCurrentService() {
-        return SERVICES.find(function (s) { return s.id === state.serviceId; }) || SERVICES[0];
+        if (!state.serviceId) return null;
+        return SERVICES.find(function (s) { return s.id === state.serviceId; }) || null;
       }
 
       function renderServices() {
@@ -1041,6 +1044,7 @@
           btn.className = "service-card" + (svc.id === state.serviceId ? " selected" : "");
           btn.setAttribute("data-service-id", svc.id);
           btn.setAttribute("data-testid", "svc-" + svc.id);
+          btn.setAttribute("aria-pressed", svc.id === state.serviceId ? "true" : "false");
           btn.innerHTML =
             '<div>' +
               '<div class="service-name">' + svc.name + '</div>' +
@@ -1048,13 +1052,18 @@
             '</div>' +
             '<div class="service-price">' + svc.priceLabel + '<small>' + svc.subNote + '</small></div>';
           btn.addEventListener("click", function () {
-            state.serviceId = svc.id;
-            if (!svc.allowExt) {
+            if (state.serviceId === svc.id) {
+              state.serviceId = null;
               state.extCount = 0;
-            }
-            if (svc.id === "remove_only") {
-              state.removal = "有舊 Gel 甲需拆卸";
-              syncRemovalButtons();
+            } else {
+              state.serviceId = svc.id;
+              if (!svc.allowExt) {
+                state.extCount = 0;
+              }
+              if (svc.id === "remove_only") {
+                state.removal = "有舊 Gel 甲需拆卸";
+                syncRemovalButtons();
+              }
             }
             renderServices();
             updateUI();
@@ -1070,9 +1079,10 @@
       }
 
       function computeTotalText(svc) {
+        if (!svc) return "HK$0";
         const extFee = svc.allowExt ? state.extCount * 30 : 0;
         if (svc.price === null) {
-          return extFee > 0 ? "來圖報價 + 延長 HK$" + extFee : "來圖報價";
+          return extFee > 0 ? "來圖報價（需確認）+ 延長 HK$" + extFee : "來圖報價（需確認）";
         }
         const total = svc.price + extFee;
         return "HK$" + total;
@@ -1080,6 +1090,7 @@
 
       function buildBookingMessage() {
         const svc = getCurrentService();
+        if (!svc) return "";
         const extFee = svc.allowExt ? state.extCount * 30 : 0;
         const lines = [];
         lines.push("Hello " + SHOP_NAME + "，我想查詢預約美甲 💅");
@@ -1112,13 +1123,37 @@
       function updateUI() {
         const svc = getCurrentService();
 
+        if (!svc) {
+          elRemovalNote.textContent = "請先於上方選擇 1 項美甲服務，系統會顯示對應之官網收費與拆甲說明。";
+          elExtCount.textContent = "0";
+          elExtBox.classList.add("disabled");
+          elExtMinus.disabled = true;
+          elExtPlus.disabled = true;
+          elExtHelper.textContent = "請先選擇主要服務";
+          elMsgPreview.textContent = "尚未選擇服務：請先於「1. 選擇主要服務」點選 1 項服務（再按一次已選項目可取消選擇），系統將即時生成 WhatsApp 預約訊息。";
+          elWaUrl.textContent = "（請先選擇主要服務以生成 wa.me 連結）";
+          elModalBubble.textContent = "";
+          elStickySub.textContent = "尚未選擇服務（點按項目重選）";
+          elStickyTotal.textContent = "HK$0";
+          elBtnSimWa.disabled = true;
+          elBtnSimWa.style.opacity = "0.45";
+          elBtnCopyMsg.disabled = true;
+          elBtnCopyMsg.style.opacity = "0.45";
+          return;
+        }
+
+        elBtnSimWa.disabled = false;
+        elBtnSimWa.style.opacity = "1";
+        elBtnCopyMsg.disabled = false;
+        elBtnCopyMsg.style.opacity = "1";
+
         // Removal note accuracy
         if (svc.includesRemoval) {
           elRemovalNote.textContent = "依官網公開說明：" + svc.name + "價錢已包拆卸舊甲＋修甲＋修死皮（+$0），勾選僅方便美甲師預留時間。";
         } else if (svc.id === "remove_only") {
           elRemovalNote.textContent = "已選「單獨拆甲（HK$100，包修甲型）」，無須重複收費。";
         } else {
-          elRemovalNote.textContent = "來圖報價款甲的拆甲及細節，會由美甲師收到參考圖後一併確認報價。";
+          elRemovalNote.textContent = "來圖報價款甲屬非固定價格（需確認），拆甲及細節將由美甲師看圖後一併報價確認。";
         }
 
         // Extension stepper state
@@ -1191,7 +1226,7 @@
       });
       elExtPlus.addEventListener("click", function () {
         const svc = getCurrentService();
-        if (svc.allowExt && state.extCount < 9) {
+        if (svc && svc.allowExt && state.extCount < 9) {
           state.extCount += 1;
           updateUI();
         }
@@ -1234,11 +1269,12 @@
       });
 
       // Copy & Safe WhatsApp modal
-      document.getElementById("btn-copy-msg").addEventListener("click", function () {
-        copyText(buildBookingMessage(), elToast, "已複製預約訊息文字！");
+      elBtnCopyMsg.addEventListener("click", function () {
+        const msg = buildBookingMessage();
+        if (msg) copyText(msg, elToast, "已複製預約訊息文字！");
       });
-      document.getElementById("btn-sim-wa").addEventListener("click", function () {
-        elModal.classList.add("open");
+      elBtnSimWa.addEventListener("click", function () {
+        if (getCurrentService()) elModal.classList.add("open");
       });
       document.getElementById("wa-modal-close").addEventListener("click", function () {
         elModal.classList.remove("open");
@@ -1247,7 +1283,8 @@
         if (e.target === elModal) elModal.classList.remove("open");
       });
       document.getElementById("wa-modal-copy").addEventListener("click", function () {
-        copyText(buildBookingMessage(), elToast, "已從模擬視窗複製預約訊息！");
+        const msg = buildBookingMessage();
+        if (msg) copyText(msg, elToast, "已從模擬視窗複製預約訊息！");
         elModal.classList.remove("open");
       });
 
