@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>NAIL ONLY 美甲工作室｜手機預約演示頁（版式 B）</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%239c5b4b'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Georgia,serif' font-size='28' font-weight='700'>NO</text></svg>" />
+  <style>
+    :root {
+      --bg: #f6f2ee;
+      --surface: #ffffff;
+      --surface-soft: #fbf8f5;
+      --ink: #221d1a;
+      --ink-muted: #6c625b;
+      --line: #e7ddd4;
+      --accent: #9c5b4b;
+      --accent-dark: #7d4537;
+      --accent-soft: #f6ebe6;
+      --wa: #1f8a5b;
+      --wa-dark: #166a45;
+      --wa-soft: #e8f6ef;
+      --warn-bg: #fff5e5;
+      --warn-border: #e9c993;
+      --warn-ink: #7a4c09;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(34, 29, 26, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ebe4dc;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "SF Pro Text", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.09);
+      padding-bottom: 112px;
+      position: relative;
+    }
+
+    /* Demo disclaimer strip */
+    .demo-banner {
+      background: #231e1b;
+      color: #f3e8df;
+      font-size: 11.5px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      letter-spacing: 0.01em;
+    }
+    .demo-pill {
+      background: #9c5b4b;
+      color: #fff;
+      font-weight: 600;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Mode switcher */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+    }
+    .mode-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(34, 29, 26, 0.16);
+    }
+
+    /* Version B Editorial Hero */
+    .hero {
+      position: relative;
+      height: 228px;
+      margin: 12px 14px 14px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #3d312c;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.84) contrast(1.03);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(25, 18, 15, 0.25) 0%, rgba(25, 18, 15, 0.18) 38%, rgba(22, 16, 13, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+      color: #fff;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .visual-note {
+      font-size: 10.5px;
+      background: rgba(20, 16, 14, 0.62);
+      backdrop-filter: blur(6px);
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #f4ebe4;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .brand-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 250, 246, 0.94);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+    .brand-meta h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .brand-meta .sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: rgba(255, 246, 240, 0.9);
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .hero-tag {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    /* Info Strip */
+    .shop-strip {
+      margin: 0 14px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .shop-strip strong { color: var(--ink); font-weight: 600; }
+    .strip-row { display: flex; gap: 7px; align-items: flex-start; }
+
+    /* Cards & sections */
+    .section {
+      margin: 0 14px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      box-shadow: 0 2px 10px rgba(34, 29, 26, 0.03);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .section-badge {
+      font-size: 11px;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .helper {
+      margin: 0 0 11px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Service radio cards */
+    .service-list {
+      display: grid;
+      gap: 9px;
+    }
+    .service-card {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 12px 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .service-card:hover { border-color: #cfb9ad; }
+    .service-card.selected {
+      border-color: var(--accent);
+      background: #fdf6f3;
+      box-shadow: 0 0 0 3px rgba(156, 91, 75, 0.12);
+    }
+    .service-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-desc {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .service-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .service-price small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Option pills & controls */
+    .pill-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pill-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .pill-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .policy-note {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f5f0ea;
+      font-size: 12px;
+      color: #4f443d;
+    }
+
+    /* Extension stepper */
+    .stepper-box {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stepper-box.disabled {
+      opacity: 0.52;
+    }
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .step-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Checkboxes */
+    .check-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .check-row input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Inputs */
+    .field {
+      margin-bottom: 11px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    /* Preview & WhatsApp handoff */
+    .handoff-box {
+      border: 1.5px solid #bfe3d1;
+      background: #f5fbf8;
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      margin: 0 14px 14px;
+    }
+    .msg-preview {
+      background: #fff;
+      border: 1px solid #d5e8de;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+      margin: 10px 0;
+    }
+    .url-box {
+      background: #1f2421;
+      color: #c8f3dc;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      max-height: 82px;
+      overflow-y: auto;
+      margin: 8px 0 12px;
+    }
+    .btn-stack {
+      display: grid;
+      gap: 8px;
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--wa);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(31, 138, 91, 0.24);
+    }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--wa);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--wa-dark);
+    }
+    .toast {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--wa-soft);
+      color: var(--wa-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+
+    /* Sticky bottom checkout bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 11px 14px calc(11px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(34, 29, 26, 0.08);
+    }
+    .sticky-price-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .sticky-price-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .sticky-cta {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sticky-cta:hover { background: var(--accent-dark); }
+
+    /* Owner mode templates */
+    .tpl-card {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+    }
+    .tpl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .tpl-title { font-size: 13.5px; font-weight: 700; }
+    .copy-mini {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent-dark);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tpl-body {
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      color: #3a322d;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+
+    /* Audit disclosure */
+    details.audit {
+      margin: 0 14px 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: var(--warn-ink);
+    }
+    details.audit summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+    details.audit ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    details.audit li { margin-bottom: 4px; }
+
+    /* Simulated WhatsApp modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 15, 13, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 410px;
+      background: #efeae2;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .wa-header {
+      background: #075e54;
+      color: #fff;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wa-header-title { font-size: 14.5px; font-weight: 700; }
+    .wa-header-sub { font-size: 11px; opacity: 0.85; }
+    .wa-close {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wa-body {
+      padding: 14px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .wa-system-pill {
+      text-align: center;
+      background: #fff3cd;
+      color: #6b4e09;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+    .wa-bubble {
+      background: #d9fdd3;
+      color: #111b21;
+      border-radius: 12px 12px 3px 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      margin-left: 22px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .wa-footer {
+      background: #f0f2f5;
+      padding: 11px 14px;
+      font-size: 11.5px;
+      color: #54656f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Non-official internal demo strip -->
+    <div class="demo-banner">
+      <span>⚠️ 內部演示樣板（非 NAIL ONLY 官方網站）</span>
+      <span class="demo-pill">安全模式・不發訊</span>
+    </div>
+
+    <!-- Role mode tabs -->
+    <div class="mode-bar" role="tablist">
+      <button type="button" class="mode-btn active" id="tab-customer" data-testid="tab-customer" aria-selected="true">
+        💅 客人預約頁（版式 B）
+      </button>
+      <button type="button" class="mode-btn" id="tab-owner" data-testid="tab-owner" aria-selected="false">
+        📲 店主 WhatsApp 話術
+      </button>
+    </div>
+
+    <!-- CUSTOMER VIEW -->
+    <main id="view-customer">
+      <!-- Version B Editorial Hero -->
+      <header class="hero">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAEwAhwDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAgQBAwUABv/EAEEQAAEDAgMFBQYEBQQBBAMAAAEAAgMEERIhMQUyQVFxEyIzYYEGI0JykbEUUmKhFTVDwdEkNILhkiVzsvBjg8L/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EAB8RAQEBAQADAQEBAQEAAAAAAAABEQISITFBUQNhE//aAAwDAQACEQMRAD8AfUhQpAXB1EFIQ2RBRRIgEAKsCDkTVARNQEFYxAEbVUEpCi10QCCQjahCsAVHn6tvvZPmKypmd5bVY33snUrKmGa51uCgbay06cZLOhGi0qbRSFXkKtwFlcQgcMlULPCWluNCU48JaYZIrLqpJcwHkdEmyO5N7k2T87c1UxvePyoLoY//AIrZoou43Lks6BubflW9QxdxnQJPZVzGWYRbVXNY5xy5JhkPu9EwyLvacF1kctJMgJYShmhAmt+laEcfcOXFVzxe+PyK4arpYwKXTkmgz3rOgR08HuAD5K8RgPB5BWM0OH39/JRC0gPy4pmwBBQH+60jyO3Bavf8o+yy3rW9of5i/wCUfZZRXm6+vRz8AVykqFFcjahCNiC1iYYl2plirJmJMNCoiTDdFqJXFA5GUDlUUPS0uiZelpVlpn1CQh8d6fqEhB40iy0l++nHbgSjh3027cVFTOKYp/DCXZxTMHhBEFHvrSafdhZ0e+tFo90FYlMUspEBZwxXTOIktSlK3ueq04Ih2kdwtxirYwb+iiTJzk+YmjMBLzxEYn5WyXRgpGLvt5LSDC5rbcEnA3vHotCPdCQqjB7831VkYu5EWgEu4ro94laREsdyCeCFo7wyVz+PRUsOYQFKzFh8kudTmm3cEqdSg8bZSFCled2SFKgIgggNzVgQoggIIghCMICCNozQtVgCqJUhcpCCQrGoGqxioxKwWmk6lZc41WvWj30nVZcwzK51uOi1C0aYZLOjWlSaKQpsBA4K4DJVvF1pku8JWUJ17UrKMlGozZ26qpo7/wDxTFQNVS0d/wD4qKdpm3czovTbPgJiYQMrBedpB3o+i9fs0f6YdAt8sdGWwWbYq9sbQL2Uka9EXwrs5K2NAvYcUtOPfE/pTbRmeqWn8Q/KpSGIR7oeiL4vRDD4Q6IuKoM8FW7+6MkABVSPsqjyvtB/MX9B9llFam3z/wCoydB9lmFebr69HPwJUKVBUVw0VjUDdUbQgtZqmWJdmoTDFUpqJMNS8aYYtRmucq3q1yqcqRS9LSpqQJWVZWM+dIQeJJ1WhULPp96Q+ay0l2+m37qUO+mn7iorZxTUPhDolmcU1CPdDogKMd9ajG+6CzYh3/RakY9y1WM01TRD8Ox3EkrRjbZ8fRJwD/SwjzP3T7fFYukc6cO6qKjKM9UxwVFT4Xqtsqacb3ROM3Qlafdcm2boSFC7QoIzZyN+6gj3lUWSbp6KmPh1V0m6eirj4ILHJNxzTbsgeiUOZQeQXHVcpXB2cEQUBSgIKQuGikIJBUhCjCCxnkrAVWxWAKoJSFynkqJCtZxVYVjOPRIjIrhaeTqsqfUrXrh79/VZNRqVzrpAx8FpUeYWYzQLTotApCtADJA4K0aIHLTKhwS0wyKbcEtMMlFjMqRkVSzf/wCKYqdCqI94fKo0fpN6Nev2b/tvReQpcnRr1ezpAKYrfDHTV4eim/dVPbNtrwXdsLELtrlg2u16pSof7x3yomS3aSOaVqXnG/5VL8WNGB47EdF3aC56JGFzuzbmdFYATIR5KQNGQdmOapfJizC5rD2vooY3VaR5rbpvXyHyH2WcVo7dH+vf8oWcV5+vrvPgTquXKeKyqArGoAjbqqLWapmNLt1TEaqUzEM0ywKiJXtWozXO42VbslbbJVOGStIpkSsuiakCWlWVjPqFn0/x/Mn6lIU+j/mWWk/H6pt+6lB4g6pt+6grbqU5EPdDok28U7H4Y6Kgot49FqxD3LVlxbxWrF4IVjNPQeBCOv3TzfFakoPDh6f3TrfGaukc6c4Kip8MdUxwS1Se4Oq2yGDcKabupaHOMppu6kFcm4gj1VkmgQRjNVBSbpQx8EUu4UEXBBY/dPRJlOSbruiTN0HklICgKQuDslSoGqIBBylSApAQcEYUAIggNoVgyKBqsGiqJUhcBYKQqCCOPigRx6FIjLr/APcPWRU6laW0pcNc6Mamyza1pjfZ3HMLn06RXGcgtSh4LIhN1r0HBSLWqB3UDmq5jSQOS6doBAGll0YJuCXmGSZelpdFirGZVDIpePeb8qZqtCl4t5vRZaO0+sa9FRAmJefpxnGvVbOaOxct8s9GBC4RjJXti0Pkrbd0dETR3V2kcSsUXdc3zS1RH7xw/Sn4xm7qlpx70/Kl+LFtNC3shcckYYMd7cEUA936BT8fokQVu6FS8C6v+EKl28qjyu3v5g/5QssrV9oP5i75Qssrz9fXo5+I4Lly4rKuajac0LVI1VF7EzGMkqxMx6KxKbi0V7UtHomY9FqMpQPRONkLjdUUSJSU5JuXRKSjJZqxn1HFZ9Po/wCYp+oyukafR/zFZaS3xB1TcmgSjPFHVNyaIKhxT8e4OiRAT7NxBMWpWtF4IWVFqVqx+CFqM09DuxfKnmeM1JQjwvlCdj8YLpHOnOCWqd0dUzwStTutW2UQ+H6ppu6lovDHVMt3UhQSnIIYzmVMvBRGVUFKe4UMfBdNuro/hQFKbMck7pufwylEHk1IXKVxdkgZowEARBASkFDdEAoCCmy4KQqDbkrG6KsKwIgxmFwXBSFRKONArI0HnNrh7dsl+BxZhbmAl9qOMr2GNrnWbnYL1Zkp2XEsTHO5ubdJ10tJJE5scTGOPFosQuHXWWuvPOvJ05c1wa9pBPMLc2elKmnaJWkkutmLpyg1V5unUxtxn3Q6oanUdEUXhDqhqTm3ourkUkSk2ibelZtCsVqMuq0Koi3mdExU7pS8W8zosttCn/p9V6vZ/hOXlafSPqvU7PPuiunDHTUG4OiIaIP6Y6I26Ls4q49XdUrUeI75U1Hq7qlanxHfKpSG4fD9Au/qHoug8MdAu/qnoqLPhCodvlXfCFS7fKDy3tB/Mn/KPsswrT9oP5k/5R9llu1Xn6+u/PxC5SuKyrhopGq4HJcNVRexMx6JViZjViUzGmG5NKXjTI0WoyjXJA7JGBmSUD0FEhulZU09KzLNWM+o4pCn0f8AMU9UalIwbrvmKjQmH3zeqbk0SkfjDqmpNEAtTzd1IM1T7d1AcS1I/BHRZcWi04/AHRajNaMO9H8o+ycZ4wScW+zoE6zxgukc6bOiVqdGpo6JSp+Hot1mJj3AmW7qXjHcamG6JCq5uCGIaopjmoi0RETaBTHqOiibQdUUeqoifcKWumZ9wpZB5NSFClcXUQUoUQRXAI2oUbVAQ0UhQFIVBDVWNVYRtKItCJCFN1RKsj1VY0Rt0QIbTfhntf4QsqXtO86xsNVp7aa0NfJ8TQ2x9UjUSXFSBoYgVx6m115vpU9+MA+SYosnLOhkxWC0aI95Tlem0x9oRzVUhJOZUsN2gIKgGNoN87LrXKK3aJafRMYg4XS8xyKy0zKnQpaLeYmqgF1wBclRJRvpmxOeRc5WCy0Zg3Y+q9Ts/wAJeVg3WdV6nZ3hjzK3x9Y6an9IdEbdPRV/0VY3T0XdxVR6v6peo8R/ypiPV3VL1OUr/lUqz6Zpz7sdF1/eu6KKbw29FI8Z3REWDcVBPvCr/gVNveFUeW9oP5i75R9lmOWn7QfzF3yhZbivP19d+fjlDlxK4lZVDVY1Vt1VgKC5gV8aoYUxGtRKZjF0y3RLxq9mi1GXSuEcT32vhBNl5uT2lkDwBTMz5vK9DUtL4JGN3nNIH0XmHbAqi9pc6PLzKnW/izBS+0EwIAgjzPMq2HaD5z342jO2RS0mwqguB7RgsUzBRvg33NOd8lzvk36au0tjNjpmyQOkkeQDgw316LBipKlrSDTyjM6sK9BtHbMclKG05lilaAMWmmqxo9r15BcauXX8y0zNLshkZKC9jm58RZXSaI27ZrnOwuqHPbxa4Ag+hXVQbcPYLNeLgDhzCKpZvBaA3Vnxbw6rQG6gKPRabPBCzI9Fpx+CFqM1oxeKE4zxUnD4ycjzmXSOdN8ErU6jomjupWo3x0W6zBs3Gq8aKhm61XjRIKptV0ei6XeUM0RHS6hFHqUEpzCOPiqBqNz1VACuqN0dVSg8kESFTdcHZKIIQVIKAgjCAFG1ASkKFIVRY1SAoajCAgiUCyIDNUSNETcgoCIIAmgpZc6gEm1teCUqIKBkbjGDjta5N120iQ9tvyrJllN9V5/9N134zEVNMBK0388slfS5PQudja0+S6E2cnFO2zGR2N+N1VUuBYL8lXHJ7qxPFDUOxMaL8F0tcophkFnN5aIp2WYHDMFZz7wzXDiLHQ8VfLUObHlmHHRY10xZTtaXkHXgqK17nStaS4tB0RUrsU0gNxcWFlZNJ2RaGuAJ18klLMVQ7reGa9Rs3w2dV5eE91vVeo2b4bOq6cfXPpqX9yVY3T0VQ8F3VWN09F3jirj1f1S9T4r/AJUxHvP6pep8Z/yqVZ9X0nhM+VE3xndFFJ4bOilvjP6Iiz4FQfFcrxuKj+qeqo8v7Q/zJ/yhZfFantD/ADF/yhZa8/X135+OKiylcsqG2asYEJCJuiC9gTEeiXjTDFpKZjV7SqI9FezRajLnFVPVj1S5KKZErNomn6JSbistQhNxScJ7nVNT6FKxeGFFFT+KEyHF1GwnhI4fsEvT+MFe3/Ys85H/AP8AKKiLfHVaA3Vnxb46rQG4UQUenqtOLwR1WZFw6rTi8FvVaiVoUx979U7F4iRpvFT0PiLpHKmzupWo3/RNO3UpOe/9Fusxa3QK4aKkfCrhogpk3ipbooltiKluiIB++FZHxQPtjVkaorqN0dVSFdUDIKtrctVB4+6kBciAXF2dZcFNlNlRysaqyEQKCxSEIKIFEWBG0qsFG1AYKMIGjNWAZqggFZ2ZDMS6JmJwTdS0NhIHNEYm0mhzm5gZcVkS0pcb9oweq2a6g/FyMdiADQRolXbADh4zf/Fc+ptdJchAERtDXys05ooXAm4NxzV03s84juyRHLiLIYtm1NOxoLA4AatN1mc41etMA2hPVUSXkt3je1suCJwcBZwI6qQw2BIWkJ1BkYPejFEcrgXKGEkREEtIvlY3yTzwLWOiXpKMy1BZCQ2ID6LNiypidHTkvebFwulq2Vr+zdGAWE71s0W0aaWleWSg/pPMJBjrYBfJTMXdadPut6r1OzPDb1Xk4Hd1vVeq2We40Lpx9Y6+NUeC/qrWaDoqR4MnVXR6Dou0cKrj3n9UtU+K/wCVMR7z+qXqfGf8oRTFJ4beikeM9DSeGFI8d6C0bqp/qu6q9u6lx4juqqPMe0P8xf8AKFlhaftD/MX/AChZgXn6+u/PxK5co4LKuT1HSh8Ylfm08LpEpmmqXRx9mc2k/RBbURtjeOzyHGyZ2bMyORxeMiLaJhsQiuNQUlYAksysclYhruY3YN2+StbolonXF05DFjjDr2voFqIqcqnq2YGI2POxsqXm97G9kopfmmKGnZ215WB2WhSxIxC+ibY/DRTz31GFpU1Xna7CJJMOQubJeCFz2gNF8srK6ZhkfgbmXGwWps6NsI7hADRd8nLos7jWMn8JPTys7aNzMVy3ELXUj/ZRfO/+yarq0VdZiaTgaMLb8ksf9lD8zv7KoGHxG9VofAs+Dfb1Wh8CAouHVacPgs6rMiGnVakQsxg81qJT9Pk5OQ+KlKbN4TkHirrHKmnbqUmzkKbdupSXOUrVZi5vwq1VDUK1BRJvFSzRRJvFczRBB31bHoqb95XR6KoqqOCBg7qKoOihm6FFeRaM0YQhSFydBLlC4FBKkKCuF7IowiagGaNoUBhWMQBWM1VRY1XMbchAxpJT0cOANKqDbGGRjqiq/CPojfkz1Q1fgn0WkJRDE1wUGF97sIPkq2uIcLJlr+PFZaVCMYveDRLbScKdzOzyBbdaE1i3FxWHt+bD2Getwpfiz66OvaThnaHN8wmX00dSwOpnC4G6ViNcHJmkmfBM1zTldYlasRNdri1wII1BXbNBbMCtLbTYnRQ1N8OLuuNr3WZT1FNDJc1ALb6YUsyk9wx7VkdlTm+diF5cOzYvRVtTsuteHTVLrNFgLHJZda3ZTIr0ssr5bjDlkl9kFA7ut6r1WypBYeS8dFJ3W9V6HZVSGskJOlk59U6np6RkgMMued0zE4Frc+C85DWuMxbis0nNOGtwubY2AK6zpzvLSjPff1S9Qffv+X+ypZVCz3X10Vfb9s8u4nJNTGlSHuKQf9Q9Jx1bYcieICNtQwSOke4NaeaumH2nuqgH3juqSk27TRAjfPks6TbjnvPYMAueqXqJ40r7QH/1B/yhZvBMbQmfNUF8u8QEquF+u0+CKjguB4KVFRwRBCFZGx0jw1ouSgagmqJi2EOLr5Dn9U86hcxgLXAki+mSUphNRTMldGRhPHQrRqq5nZl0BBuM2FtiPNa/EpQXAAte+ScjkcxouCWhJQzMY9hcbsOd1oB4dd2kZByGibDKTrKghwdh91oc811LhtG5wyNsjxR1FII4S+NzgN5zDndVuGB8ZFsLSL+QUqorYhHVOYCGtvlyCpqIqp2GmsAxudm6Z8VfUPZVSCTEWiXJl03HFfDiuWNYBdjtT5J6vxPceYqsVFUHMOczTkUM+0JJ4WxtaI2EXs3inauhka7ATd0zsOLUtbxKbp6KODAA0XjsA6+ZTF156BrhLZwN/MK5xtRwg83fdb/4VvvHNHfccQLhex/wlqugiETDM+wB7xFhqUw1jwH3jeq0L9wKuSglhlxMGKIcQUfwILIzotWPdjWTHwWtH/TWolaFKO8E5T+KUnTbwTtNvkrrHKmXaJOXxT1TjklIfenqtVmLxqFaFU3eCt5IF5dT1Us0XSalS0ZIAGpV7N1Ugaq8CwRC1TqFzN1dUbwXNyARXkQiQqVydBKQhCJBKkKF2iKMBEAgarAgIK+BhcbBVNCeox3gqhhkAYAUwdGqHjJEd0LTKZdxBVZwu6BHNuKuo8F3RBnxg4rgE25IiZfhj+pSdbWfg2sNyA42UR7RDxcOKw0ckFS5lgGDqVmV2yqqsZhL4gQbg55J1tectSmoaprxeyZKbYwI9hVrPjid6pgbLq2DOMHobrafK21wFSKstdkp4xfKkNqBzNjEPBBa4arApYBI4DiSvZbSDZ9nzBwBBjJ9V5SgyewqdT21zfQNubObSUsUrdXGzlgB1g1eu9ppQ/ZWFvwEErxeLdUIfY/ut6rUpJsIfmsZru6OqdhktjUVqU857W90y6o71rrIppPeK0zd/VBrioIZqjhnthz4rLfKQArI5L9n1V1MPVVYYzZoxOOiRmme83mmw+WpS9XVFsjgw5nIlJFxdqVLVkPGphbo0vPNxVZrX2swho5NFkndRiRWixxkja52pXaIKY3gajuojgi4KLrkUUTS9waBclMPjlpJWuNvK3FTs4x4nh9rm1rq6rIdKyIG+dzYoi+GqYWuEjrtcNF1NViNmExtey/euFW+OPALANNrjmqruAuCAgYnggawzQvPZAd6M54R5KyOowHCXYmWsLaLOnqGwwnJ2N35SkfxzhGYze4zaLX/APvFTcazW9tA9uxrg8tLLCwNgVMURfEDI9rXOGYGunJZzqiSRl+60AiwaeKvdNaVt3Brzz/wm/qZ+GqenNIAxzRLFmQ62V1c2rseFwLX81XFOyOgeZJCWhuXNINeXgEZKW58WTfrRdP2jhpcGwJXSSxUrHPmsRzv/ZDBGMIJGmmIo5WRtGNzYwzVxcLLc/tZpKWrp3PLY6l0Z1GWVlmbSLmNjYZBIC05jQ5la5qKORxbK6EvI+oSVfFSVJY1sgjfbuknu2uVUjOppnhzWtcQE4T3bpQ07qedgLmuBzDmnIpknJRV0fBa0esax4zotWN3vGBaiVqUupTlLqeqSozvJykOZ6rrHKmncEk/OU9U4/gk3eIeqtZi9u8Faqmbyt4qil3FSNELjnopBs1BzVdwVTSLhWnRVC0+8FIGS6bfCIaKK8apCFSFydRBEhCkICXFcFIF0BNGYVgQtCIILGJ2j3gkmp2k3lUrQdopO6FNskLsmhaZFL4aqnPuj0VsmcSXndaLPiEHnPaI2p4vn/skKV9m5lP+0TC+ljsSLSf2WZTUbXAYpX9AVyv10nw+2QOsMQHmVp00kTWgCS5Xna2MU7wyMuta+ZSwne3RxU3FzXtA9hGv7rh2Tfhb6rykFfMCAXJ5ta9w1W51Gby9A6paWlrmtLSLWIS5ioj/AEIx8ossZ1RIfiK4TPOpTyMP7Q2bFW0skUMmFzhkDmLrwEzewkMT+69jsJF9CvdUkhx6rzm2dm9ttOofYZvupcWazC8YW2PFNRPJMgVf8KfYAOIA4XRtpposeWLFyWNaxfTOIfn5pqlhfWVPZx2vxJ0AWdE6SOS72WFtVqbKqRFFJIzeLrIN2LZNO0AyudIetgh2jDTU9E90cTQ4CzTyWf8AxR/FUVdd28fZZ3Oa1sxnKQJJdmuUaKCVhtBKrc5E4qlxQalGf9O31VqooTelb6q9BIKlBdTdAQOasif2cjXa2OiqajGqB59SJG4WMLb5ZlWsbhZm0OJCRZqnGyksDSBkNUxHOYx+ThmDkUnVUbHMc091xza4BPNBdeyrkY9zS0ut+9kshLSFIWFxOGzwbEt0KZcwyWxGxOQISsTjR1Lo5CA19yL6XTRq42UpkAzBIDTzUxrU7Olj7WamkZdzRll/lOPDQWYgMQ1IWfRxuke6dzg0n4inhUQU8jY3k3JzJ0WZNW+jkcwEVrHLhaypq6WGtjMTy+17gB37LP2hSitif+GnIljPxPtZYoqp4AGslIwHnxXVzOu2PPTufLhb2fAB2dlVXZNiH6P7lNU22w8tbJFdpbZ48+YVW24wOyliaRE5uRvlqVP1SdOfeNF8gnS5Z9N4oTpOaKujdmFowvvOzosljrEJqmlvUDyCsZr0FJLZr+ibpKhrGkvIAusiCbDE7zVTpzfVb3GM16dlQybccDbVBiYXZgrO2I/EJjysmDJ3luXYzmU6wsLsirTa+qx5KlwvhNk1s6V0kTy4k2dYXVlSxeWm+RCgsdZVudkoLzYZoLmB2IXCuOiTFUIs3OJVkFayodgbe/mrqYGc+8HRE05LpX2fugqMYOgQeRXEclylcnVzc0YCEBWsaSglrC7IJllPYXKvpYABcpiRoDckxNZ7m2QqyTeVfFAbU3SbyUCapT3lRqX7qB+6EXwIX7i0yOTwlnTPxG3AJmomAZhCTOZUqxmbd/2jfnH2WZSm60faCOd9IxlM1rpDIMnGwA4lU0NB2bQZTjfxtosWe258J7QjklmYImOecPAIYtkVMm/hj6m5XoGxAaCwRhlk8TyZMOxGNzkmcflFk/Ds6mZa7HO6uKaa29r6ohkRkrkTashpaQDKCP1F0wIIm7sTB0aEqHWOSYjlGhVZE6NvAAWVZBbpb1VpIKrcefQoKnOZ8cUZ6tCqMNFLv00XnZtvsrJANeSXe3CbgKNBfsnZ0gPcczza7/Kol2BCWFtNUWOtnj/CJznAnCTnxUCpcw5nSyz6X2y6nYVdFmIxK3nGb/tqsqQOZM1rmlrhcEEWXrmbSAIufW6te6lrW4aiNknC51+qZPw2/rxLkJK9NV+zUcgLqOax4Mef7rz1ZSz0cmCeJ0Z4XGR6FZssallLuKoe5G8qh5RWvs83pG+qZSuzf9oz1TKgkIrZoUYQRaxRt1XOClqCxmqYaqY2lx7oJ6BNxUs7tI3euS1Galt+dlNgDcpmLZ8h33sb+6ztvMNPghjkLsTcTsrK2fqS/jK2yYquYNL3FrNMLrKil2VHNPiMsxJv8XNEIze5C1KJ8bbagrLXwxW0xpGxNAODAACeazJyTmvWU3Zz0xjmOMHgVkVPs/Uku7F7HNvle4K1ef4zOv68+al9MRIwm4IuOaHaTonz44AGteAS0cDxTlbsLaTWENpXO+UgrPnpp4B76GRnzNIUyrsdR5uPotKsqIhS/h5G54A5jhwPJZtIQC430Vm0TikZ/wC237KfqhpTeUJwlJUfijomyUUWJHSv9/rwKpJyXUp98eiDWbLZllW6XNUGSwQY81UbOy6p0QkLTrqmxOTmVi0j7Nd1TbZclqX0zZ7MySrS2Q8fhH554isF8l+Kaopi2E2Ns05vtLPTXMnmqZJuSVE3MoHyXC3rODmlu1Fsh96zM8CkZZNbFdRy2kJvwWZfa2em9O73iHtgAAke3Lr3JQmXPVb1nGSEQCEBMQQl5XNsLIyU5BFZXR04aNEVrFVNMRCzVE2iKPRDKMlpkjLqqQrpdSqeKy2NpTdLvJNqbpd5CtT4FVPIGx24rpJQyPzSD3l51WmYkm5ugqJ2UkRleLk5NbzKNjbrI21Pi2gyG+UTf3P/ANCyq2FzpnF8ly45p1jLBKUliARktGMAhIUGHyRNbcoiFfTR3NyqiGQ3GiqkZYrSwgNSlQ3NWwKcF2Igg69FLsjZAfusqaY64HFE7Qm2SXjdb0VznZXvn90FUh4X1S0hJB8imJDc34BKTOwXvw0PJSqplcGk/wB+Kz6qcjLpZdNtIwVHZiCKRrrXLr3V22qeOJ9O6NgZ2jLkDndZaIxNmnfhia57tbAJgirpAHyROjbpchDT0Us0eKOSJhOl32KdrYKiLYwimu6QSNORvfVSLVcO1Swtx3wjja604Kim2hTvBtNE3ea9i880R0uddTzd4d2xw5L0FDQxfgX/AIQuZ27bjGb20WpqWRlV/s5FEfxdGccbDd0Dxiv059CqKinjk2RWyTUUUMkTLsIiwnULV2mJ6BkRZUHE6+6LW0TtEwV+ywyr961+Tg46hXPeJvrXkNixieBrXSCJoBOIgnj5LUl2VIIWzU0gqGl2GzGm60Np0dNSUkbaeBkQx27o8k7sNzW7OufzKePvF31rDj2NXP8A6OEfqcAnIfZ+Q+LM1vk0XWxPXU8OT5AHcgLlLSbXZ/Sic7zJstePMY8uqGPYVK3fdI/1ATMezqWLdpm9Tn91nSbUqnbtmdAuZtaoj33Yv+KvozpstaGCzWADyRX8lnRbdhNhJG4HmE3HtCCYd0/+WSuxnKuseQXlfaZ19oW5MAXp/wASzgR9V5H2lkDtpOvoWj7Kd/GuPpOMeRTMWotdUUrb6OCfYxwIzXJ0a9DbCOadrJn09DJNGwPe0ZA9UjR2a0Xcs72hfWPcW0pOGwyOhXSXI55tUu9pJ9HNF/091A3a8tSJLTVMZY29i64On+ViufURtAnppQQcyG4h+yudtCnLbYg0/qBb91yt6dJIunbPWRuAkiDiNX5H7K6TZUr44R2bXubGAXNdqlIqmnLh76MD5wtLZ9XGKqIia4Bzsb/ZTbq0dFsJ9SCGsdBI1twXAFrv7q+T2aq2juPieepH9lsU0xdM+RrX4To5wI++aYNQ7ku8ks9uN6svp5OfY20IhnTOd8tnfZIxQywyu7SJ7MviaQvcds+/BT2rzlkR0Twi+deKJyQ4s17KSlp5h72njdfjhAKXdsChlzDHxn9L/wDKz4VfOPP0zu4eqvD8tVqH2dYwERVDh8zbpaXYtWzwyyTobH908bF8oSc9X08lovVKVEE9ObTRPZ1GR9UULrRhZU+2TLVQZM7pfH5oXPKupg5H3QwPs53RUOflmuhdr0UXGg2XLVQ6XNL47BC5+a1rOGoIS8i4WrBCGjRU07ALJ1ui1IzahwyVB1TDtFS4ZpRbFey6UZKYsgul0VGfLqVVqVdNqVSFlpLVfE/CbqlqNqC58hfrouaEITEMVxcqovghszEV5Dazz/Fagk54/svcNHul4Tbow7TqPnup18OfrRopQ4Ag5LWgcCF5ehqLnyP7FbtNJlqpKtjQcFdTOzsVUxwe3zUxmz1tlonRLTDIphp7t0tPNE24MjQeqVCTxYqs66+hRSzxknCSfRLme1+7l5rLS3FYqwPFv+kjJMXcgujlcNHXARTTybZaXtolJ4aiXKNnlnkmGzuPGymSpMUTpDdwbwGqYbXmtoQPp6xjJLYrAmxuvTVFBFXR07pXPGBtgG8V56rFRtOu7WCHRoFi8A5L1EEpbTsEgY1zRm3HdSY11LjylVAyDbBijvha9oFzc8F7LJobb8gXjZ3F+13OcbntdfVP+0dfNQVdGYm4scdrknDqUlws30H2plbJOxrTcsZZ2ehutfZ0hjoaY2JuLZBeOmllllJwvlc/MlgJt9V6eBz5tnQxta+NzBmH5XU33q+PyUttqpfLWdiQMEbQRlnc6/ZPxVX4PYkT8RF3gZDqsHFHUVHvJHRuBwksAzW9BFC2BtPJjnjvo8DVSX3rV4zC20a5s9HFiIxY9LZ2txsmKR8v8Gc2mY502Lui1vusm5irZQzIB5w+QXoI5HWaC8i9vJSdW1q/5yR5Rz5WTOEmIPB719bpynqXHuki3mlq+Vh2jPZwJxlVFuICybjGa34MLrY3sJOmaZFEx4v2bXeQK8xEXh3dcRfVNR7RqIxYuJC1Omby9B/DWE3wOH0RjZzBYi5twLljRbZNwZA4+V0/TbWbUSNYxoJIzutSxnKfbDNHk17AORN1RVbLpa1wfUxtLwLYmEgpl85gGbbm2uQH7qgVE9SHCKWBpGXuwX/9KoWPs/TR5smkY39VilqqiNM3Gx7ZouL28OqPbNPtNjAaCNsjgO9I9wL+jRoFm7KNRUbTlp3H3c3iAHduO8LrNkalrRo5MTgA3NaLm31U0+zG07cMdh5k3JV34Vw1eFrnnGOutJuY3i0nqF3YxnPAz6Jz8MD8YKg0o/Nb0Wk0oIWcY2+gVseFjxYADyV4pWj4z9ETqVh1LvohpeWUOOV9UOK2qaFMwcHFSII+LT6omlgb8UY1TAgjvkz90YiYPgH1VC7dOKuj0Vojb+UIw0NFyAERS7iqxe6YMjOGfQKiqrIqZl5JGRDhc5lXQTwxzC2QNLDqHDIrydfHHBVyxxZRh3dHJOzbYjdIRGx7zc5uyGX7rImldLK97jclxXLrqV155sHjQl6rLlWXLDaxz8l0LtVQ56KJ2qgax5IC83QFyrxqo9XCU2zRJw5p6MZLpHOuIyVL8imHaJWTeVotjN1MmiiIWCKU2agQm1KpVkxuVWstJCNoVdwNSEbZWN1JPRA3BCXZ8E8GhsdlnN2iGizIvUlQdoSHK4HQLTLYaPdrxftBSyybVlEcT3l1j3Wk8Fvsq5HZEm3mbK9r7jN30Uvsnp4+m2RtAvBFO5rTqXEBbtLs6pjYMbmuPkVrANIRho5BPGF6KxU8jAO80Fc+nnJu2Zo6ZJwNHIKcvJXE1mupJnb0od1JVZoXji1a1h5LiBzCYax30rm8CegUNo3u4OHVq2AQNSFBkbwN+iYazG7Mvm91/KysNL2Ys2AO/wCScc8DUrK27WiGka6nlAeX2NtbWKXIs9mOyNs4cPR4S1fLFHSSNMjcRGQxg8V5yaqNT3ZJpGu5g3CpZs+bt2e9jkYTqHfdc/N0nJ+kcDUgA5EFW1FQbODDkOLSk4opY3EsYXlpIuEbYpg1wdFhBGLzyWMddN7Pgpp5XPljc+QWN8Rz/dbNQ5jqKWN0TC3Ad7NZGzHDtjla7VoVDr0souQTYZdQtSs9R4/ZkzmzsAcRnZbrHe8Fze1yfRZk2yp6OpILSWg3HOyexGFjnvaQCC0HzKLpJoLapxtbvXC9NDIMbCchql/wn41kbmU8okEYu5zbYjwTDNkTOiLZH9meBxXy6Jhe5ntnz0zw5k4ALZhiBCbExZGJHMcLC2Y4rQjoI4YmdpPLIGDibD/pXWZawjGR0Odk8U/9LmPPM/E1FozSfiIxoHx4gB5HgnGbAZK0lzHUjuAbJiH0P+VtDHkMXdtbzVgbl0VnLneng9sCXZFWInAzMczEHsHDMZhUwbQp5sg8B35XZFet2vsySrlbK1geA3DrnqVh1GwMeT6Z1/lUsWdFmBrzqtChgkEUxgcxs5bhjLjliINv3Czj7O1bTen7aPly/daWzNm7ZgJEgppIzkRLxHorIWwzslk4oQdp0rHVTHEXdnj87HRabJiLAvt+iNt0NBSTiWV9Uacl1sLYwSG/VaBjZaxJtyGQXTHO0g0jGAYJTxuX5/dNUtLFC0ObExjiODbWVjSwDuaeSmzXcT9UxNGAOQUG1/8ApAG25lQRnu/VVBYs9Qpx21I+qAgj4P3Xf8VQRlbzUGVvAn6IRr8KOzgLmwHMoB7S3M+intPI/RQZGA2vc+SF9S2NuIlrBzJQWYxa5bYczkpbJGeZ6LGqNpwueSxzpnD8un1VT6uslYSzDBGNXf8AZWL3I1OLW66pbGC57mxsHFxWZV7bhbcQtdM7mMh9V5yp2nQwuJknfVS8mZj6lITbcmku2njZA3yzd9Sud/0v46T/ADn6frtv175nxMc2Bo4MGf1RvOb87lzGEkm5JxLDiJke973Fzi7Mk6rakykf0jH7rnerXTJEg3nd5vd9wlC/M9T903FnN/yd/wDILPuLLXKUbnqp0nmhe+yodLmtMr8asidkkxLzCYhddt0F7n2CqL1EjstVSXIPcQcE9GclgiteN0geig1Uz9ZH262XSOTeke1o7zg3qUnJVQNPiA9M1lEk6rhhHBBqfxKNo7rHO/ZUybQe/Rgb1zSeLyK4XQWGVzjm5RfmUDnAcyVDRz/ZRVmIHQEogM1AJ4D6ogDxKo4a80YNlA8l1ygsa4qxshHEqgEqboG2SE6uTDXjmVmdoBxCsbUYcyUTGmLHO+SnCFnGd8jbMeWHmhEMjt6qeT5K6mNUNHmoIAGQJ9VmfhWgXfVvHqgcykbvVLz/AMkMMzzyMdlCyw4l4CXdtWSPIMiHQ3VD20bh3ZXg8zml3wU/GpPoxZtaw1JteR4Ic2O3RY22KrtafCA0WdezWq2eNgPu5C4eYslKhhLLZBZtakZTJhI64de2o4hXiZzbFrrFV1NLE/Nxs4cW5EJUsqYyMPvmDnk5ZxrWzS1zgbTBzmu1wOwlbGzDQtqO1ZO8ktIMcpsT6rycdS0ODXgtfycLJlkl+KfD69HJTvDx2LS3W9iMs/8AC4UEr3NcagstyNyh2Vc0TSTfM8VoRi5y9FTXRUMQJMjpZPJzydP3T0MUcYHZRsHnZCzAwAvc1o5uKuY8O8JkknRth9StRirW35oiLarmxTuGkcY8ziP9lxow7xZZJPK+EfstZU0vNLHHlJKGHlfMqvG6TwopHA8bYR+6eZTQxbkbW9ApwjhYp4mqGRzO3nsjH6RiP1P+EYpor3ke+Q/qdl9NFcMPGwXFzBxCuM6reWDIGyrL2DgSrHOZzCF00bdSFQAkaf6bvop7UYrYCAq21bXuPfDRwCLtorguOIoDE4GkZv0U9pIdI7dSgNRCBkEDq1o0uiLCHn4G38lwEgJ0VP4/kAV34snMtDfMmyKYAl5gLi2T84VDKyN2Qu7orTUFouAGgcUQXYyEXL7eZQSFsbSTI5xHALNrdv0VPcOn7R/5Y+8f8LHn9oKqqOCjpwwHi7vFS9SNTm16NtUc3GzGjiT/AHWfWe0FHE4gSmZ44Mz/AH0XnKvIY9qVoZxwOdc+jQs6bbVJT5UdMZXfnmyH0C53/T+Ok/z/AK9J/F66rJFNCIm/mtiP10SFRV00Di6vrDLIPgacbv8AAXmana9bV3bLO4M/Izut+gS0TS+2YA5lZttakkehm9py04aGmbH+uXvH6aLNqa+qrSDUzvk8ich6aJij2dRuLBPUPu4EnA3Ieq16Sh2O1hJhdIW64pDf9lPFfKPPMbkrmNsSvURu2VTjuUMROoxNxfdNs2jRN3KWBh/9sfdXw/6nn/x5Wm37W+P/AAt0RPkkfhY45s0CeO2AGWY1jSOIaAgO25ho+w1Twn9PO/wvFR1OIEQSHMncP5kizZe0Cwf6OX1bZaTttynV5FuPFVybVkdcg+eZ1VkkZttIO2HtF+lKR1cB/dCfZvaRz7Jg/wD2t/ymztKQHxCPlK4bQkPxOv1WvSeyrPZuvAz7EdZArotgVrW/0Tc8JAmG1j3G+I/Nf7K6OqdfUglPSeyL/Z+vIu1sZ8u0CXdsHaYOVKT0cP8AK9DDVOvmcXqnGvLhfNa8Yz5VjX9FxNl1mngusedh5IOBaNb/AERhzfP6IA0X5lFa2pQFjHmuLwhyOgRAWQBcfCbX1KtY5tsvquy4rgQiixjzPoiv5KvEOFyuz4lAeP8ASpEhPwFCGlc4WzuSgLGeOSkuyyFz5qoZnO6sBtmoIs7jYdAjAGqHGDxuuLkFocBwujbIBb7JXXmiY23AnqqHcEc2+0FWx0lKNWNJ80iZmsGbgEP4m+7cDnZNTGp2FIP6cf0Qv/DMaSGRk9AsoyFxzcbqR63TTDkkMFQQXRNtztZVO2bRFpDmByBoNu8fREDlldFZ9TsWJpLoXX/S5JOpZAbGMi3ktwgG2ILsF+AWfFdecm2c6ZuF0JcDzCXGxKuM3guB+V5uF6rCOamyeJrO2dDWspmxOZFHY5uLi79lqwQGw7WZ7vJvdH+f3UsFwrLqyQtpiLsYc2RNB5nM/VXfi3cEgXBSCqzh01T0Dqp/NJlzr56Imi/FFxcalztSuEzssyqHWCm5DUBPmdcgkqoyPbmCSOS4lDi42IQTJKQOOfkqbki1yb8UfaFxIYD14IewfGLiQAa95ATW6Ej9lYLpdtQwA37xHLRQat5cQwBoHJA2WkC7iAPNVmaJml3Hy0WdU18MXjTC/K9z9FnTbZLsqaIn9T/8KXqQnNrekqnaMAZ01SFRXwQk9rNidxAzKxXGrqAXTSkM454WhVfitmUviSOqHj4ItP8AyWL3/G5x/Ws/2hluGUdNY6Bz8z9AqKn8bUN7TaNSIYv/AMjsI+ix6j2hnDcNFFHSsPFoxO+pWRPNJO8vlkdI/wDM43Kztrckjdm2ls6lyha+qeOO4z/KzqrblbMC2N4p4/yxDD++qzyc0BOqYJDiSSSSScyVN8vVA0/dEwFxAGpKC+CPHc2yH7phsaNrAwBo0CNuq0zRRNwpuN9s0u3JGCgbbIR5Ke2KWBtxU4kDHbEfEu7U3KXupuguMh11K7HfL91UCiCC0OPAo2g+pVTBnnZXMOV/oERcw2AsmYcTiBmeqpp4Xym0bSStuk2d2LQ6UjF+VakZtdSwOIuU4GAD/pFcN8hyshxi5tnnzXRhjkgDM2Qh4JybccyusPJdnwCyqcRvmQB5KQQRlmuAHxFSHICBU6+SHEoxcgXFFWBvVSQEDcR8kRaOJug7G0aKLudpl6KWjEdMlaAEFdz1Uh3kjyGqguHBB2LJQXhA57WnvO9AgdKXZBtgoLSRxVT5CMm5qOGQuuDX27xQT2klsy0BSP1OJHK6HTXVFHG5+d8P3RXYQOFr8ETWEnII+yYB3u8fNEzu5IjhESM8h5I2sDcguxE6LrE8VQRQm5/6UhgHMqbG2WSASCBoSV1ndEQB4m6kgHigAZHPNWFvduEJIuj4DJALXZ2VgzVTt7IXKtNsPJANrK1ml9UufU9VbHprZAUh0UtPdQvGLiV2JrG9531VRJsV3wql9RG3QFxS8tW8izcuiinTYakAeaqlqYo2k5uss+aqZELyyBvUrLqtrMLgIWF4HE5BTcWc62Y6qSxwjAEpW1jIh72UA3zBOax5K6rnyL+zbybkup9nzVJvHG59/iOn1Wb01Of6ck2yzSCIutxdkEnLU1VTk6QtafhZknmbHezxTlyaE1FTxw7jQPM6rNtrUkjFNN2ELppGkMbqbJR+08LfcRBv6nZlbm2rfwyX0+68m7dCmNamoqJah15ZHO8icvoqLZoickF8wg47oQlT8KFERfMoeBKkob5IObp6pihbinB4NBKXunNnDKR3QKhwqQguiBVZWBGCq2kIroDupBQBTxQGOSIIWse82a0uPIBaFPsesmteLs2ni82RNJDVGwEm1r34Leptgwtzml7T9LcloRQU1MLQxNFuNs/qteKeTBptl1U/9LAPzOyWpBsaGJw7eQvP5QLAp10wN89NbHMKo1V2mxBtq0rWRnaYYWQjCxgY3op7S+hu08jolC+97ZNOd1VLI1hN32JzsDqFdTDvak8b9FBIJJIaOqQ/EuLcsgdSdQuEhG+XHkb8E0xFgNVF/wAoRWXKCGjiUQAPBRYDjmpxICsOS4OHBVOlHAXKDt324BFMi5GYsuJa3VK9q88T6KQ8jgAfPNBf2lvLqo7ccClznqbo2t5ABQWGXyv5lAZHuyvhHILrWd5KwtFsrDzQCxrNSfQKwmNo0JKqPJpsiYy5zQd2jtAEQa9/l5lWtaOCIuAyGZQQ2JrMzrzKLG3hn0VZBcbn6Iw22gVEXLiDayK3MqQ08VICAc+GS4OIyvdFZQQeCCbnkp73kh73O6MaZoOAPO66y4EcFJGJAODO/JWZ2XBi6zWauQCWnmjDNM1S+pY3TNLvqnnTIIHXhoHedZVmpYwWbcrPlnDG4pHgDmSkJtsQsuIwZD5ZBS1ZNbD6p7t3IJeWdsYxSyBo8ysGXadVLky0bfLVLFhccUryTzJWb01OGxPtmJuUTXSHnoEjLXVVRx7NvJv+UmZo2ZNGIqt08rshZo8lnbWskMOa1hxSvz5kqp1VE3KNhceZyCWIubnMobJhr0Hs2w1dVI6RjH4WXAIyGa9OBI3LuALzXsqezMz3AkYQ3916AzNPwZJiLiXH4m/RUSU4ebl7fQLu3tkI7rjUvvlEPogyfaCHstmSkG4u37rxzj3Qva+0Usj9kyh7QBdv3XiXHuhRqAcqycwjNzkBclWxUM0rsmHPyuVQtfJcM7WzWkNlSMaS+GRwGpLSAo7JzBYDCPIK4ms7s5CLhjvogfG9ozY76LUwO80TKWWTdjeegumGsccQnaI4YHHm5aQ9n62cf7V+fEiyui9ltoNaBeJgvo52aYlrNxeaIOW5D7KFrf8AUVrWnhgbdPQ+z2z4yDJJJKbaE2BWsZ15hruCcpaCqq/Bge4c7ZL0gpqCnBMNNGL6lwv91E20ezsWktAyy0Uw1nxezlSbGaRkQ5ap+HY9DTkGUPm530Q/xEyMGQuDz1QvnxuuwOa48HaXV9J7aMckMDbQRta3TujMIJKvE24IcOBBsQsiWowOLsYtxaM1UatokvGHPvoTxTyMar5i8BwvccRYlR+I1El2A6OOVlk/ipXYiAGAjJBK5we0vfcHlyTVxqvqICMWPGQLXbwVZq3OAa1ouRkXcVnBxaO0a0Fl81aJHBtsnAOBB5FNQ0ZHP8Rxc0C9hkiD2NHduLZXdml8ZexxthLTYgHUIw4l5DTcHQO4BBeHG7bnu2sOKsZIWDCG6eqoaMhfOw0CYaXAd0i3RVH/2Q==" alt="原創美甲工作室氛圍示意圖" />
+        <div class="hero-scrim">
+          <div class="hero-top">
+            <span class="visual-note">原創氛圍示意圖（成交後可換店方授權實拍）</span>
+          </div>
+          <div>
+            <div class="brand-row">
+              <div class="brand-emblem" aria-hidden="true">NO</div>
+              <div class="brand-meta">
+                <h1>NAIL ONLY 美甲工作室</h1>
+                <p class="sub">荃灣大河道 10-20 號・地皇廣場 3 樓 368 號舖</p>
+              </div>
+            </div>
+            <div class="hero-tags">
+              <span class="hero-tag">預約制</span>
+              <span class="hero-tag">着重做甲後甲形</span>
+              <span class="hero-tag">歡迎來圖報價</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Verified public shop info -->
+      <section class="shop-strip" aria-label="店舖公開資訊">
+        <div class="strip-row"><span>📍</span><span><strong>地址：</strong>荃灣地皇廣場 3 樓 368 號舖（預約制，不設 Walk-in）</span></div>
+        <div class="strip-row"><span>💬</span><span><strong>公開預約 WhatsApp：</strong>6162 3002｜<strong>IG：</strong>@nailonly_</span></div>
+        <div class="strip-row"><span>💳</span><span><strong>公開付款方式：</strong>Tap &amp; Go、Alipay HK、WeChat Pay HK</span></div>
+        <div class="strip-row"><span>🕒</span><span><strong>營業時間：</strong>官網採預約制（實際時段以店方 WhatsApp 回覆為準）</span></div>
+      </section>
+
+      <!-- Step 1: Service selection -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">1. 選擇主要服務</h2>
+          <span class="section-badge">2026 官網公開價</span>
+        </div>
+        <p class="helper">以下項目與價錢完全依據 nailonly.hk 2026 公開價目整理；節日前檔期較滿建議提早預約。</p>
+        <div class="service-list" id="service-list"></div>
+      </section>
+
+      <!-- Step 2: Removal status & Extension add-on -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">2. 舊甲狀況與附加選項</h2>
+          <span class="section-badge">減少來回追問</span>
+        </div>
+
+        <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:7px;">目前指甲上有無舊 Gel 甲？</label>
+        <div class="pill-group" id="removal-group">
+          <button type="button" class="pill-btn selected" data-removal="無舊甲（素甲）" data-testid="removal-none">
+            無舊甲（素甲）
+          </button>
+          <button type="button" class="pill-btn" data-removal="有舊 Gel 甲需拆卸" data-testid="removal-yes">
+            有舊 Gel 甲需拆卸
+          </button>
+        </div>
+        <div class="policy-note" id="removal-policy-note">
+          依官網公開說明：單色美甲價錢已包拆卸舊甲＋修甲＋修死皮（無額外收費），勾選僅助美甲師預留時間。
+        </div>
+
+        <div class="stepper-box" id="extension-box">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">指甲延長（HK$30／隻）</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);" id="ext-helper">官網規則：不做十指延長（最多 9 隻）</div>
+          </div>
+          <div class="stepper-controls">
+            <button type="button" class="step-btn" id="ext-minus" data-testid="ext-minus" aria-label="減少延長隻數">−</button>
+            <span class="step-val" id="ext-count" data-testid="ext-count">0</span>
+            <button type="button" class="step-btn" id="ext-plus" data-testid="ext-plus" aria-label="增加延長隻數">+</button>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="chk-ref-photo" data-testid="chk-ref-photo" />
+          <span><strong>我已準備好美甲參考圖</strong>（官網提醒：盡量預早傳參考圖，方便美甲師報價及備料）</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="chk-home-service" data-testid="chk-home-service" />
+          <span><strong>查詢荃灣區上門美甲</strong>（官網註明位於荃灣區可先 WhatsApp 查詢安排）</span>
+        </label>
+      </section>
+
+      <!-- Step 3: Preferred slot & customer details -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">3. 預約意向時段</h2>
+          <span class="section-badge">人手確認留位</span>
+        </div>
+        <p class="helper">此頁只幫你整理齊資料一鍵傳給美甲師，並非自動鎖位系統；實際空檔以店方 WhatsApp 回覆為準。</p>
+
+        <div class="field">
+          <label for="input-date">心水預約日期</label>
+          <input type="date" id="input-date" data-testid="input-date" value="2026-12-30" />
+        </div>
+
+        <div class="field">
+          <label>心水時段</label>
+          <div class="pill-group" id="slot-group">
+            <button type="button" class="pill-btn selected" data-slot="上午（11:00–13:00）" data-testid="slot-am">上午 11:00–13:00</button>
+            <button type="button" class="pill-btn" data-slot="下午（13:00–18:00）" data-testid="slot-pm">下午 13:00–18:00</button>
+            <button type="button" class="pill-btn" data-slot="傍晚（18:00 後）" data-testid="slot-eve">傍晚 18:00 後</button>
+            <button type="button" class="pill-btn" data-slot="彈性時間（由美甲師建議空檔）" data-testid="slot-flex">彈性・由店方建議</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="input-name">客人稱呼（選填，母須提供敏感個人資料）</label>
+          <input type="text" id="input-name" data-testid="input-name" placeholder="例：Kelly / Ms Chan" maxlength="30" />
+        </div>
+
+        <div class="field">
+          <label for="input-note">款式或甲況備註（選填）</label>
+          <textarea id="input-note" data-testid="input-note" rows="2" placeholder="例：想做裸粉漸變／指甲偏薄，稍後會傳參考圖" maxlength="160"></textarea>
+        </div>
+      </section>
+
+      <!-- Step 4: Live WhatsApp handoff preview -->
+      <section class="handoff-box" id="handoff-section">
+        <div class="section-head" style="margin-bottom:4px;">
+          <h2 class="section-title" style="color:var(--wa-dark);">4. 已生成 WhatsApp 預約訊息</h2>
+          <span class="section-badge" style="background:var(--wa-soft);color:var(--wa-dark);">一鍵交接</span>
+        </div>
+        <p class="helper" style="margin-bottom:6px;">客人點按即可帶齊全部資料跳轉 WhatsApp；以下為即時生成之繁體訊息與連結：</p>
+
+        <div class="msg-preview" id="msg-preview" data-testid="msg-preview"></div>
+
+        <div style="font-size:11.5px;font-weight:700;color:#2c5240;">對應 WhatsApp 跳轉連結（wa.me 編碼預覽）：</div>
+        <div class="url-box" id="wa-url-preview" data-testid="wa-url-preview"></div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn-primary" id="btn-sim-wa" data-testid="btn-sim-wa">
+            💬 預覽 WhatsApp 預約跳轉（安全模擬・不會發訊）
+          </button>
+          <button type="button" class="btn-secondary" id="btn-copy-msg" data-testid="btn-copy-msg">
+            📋 複製預約訊息文字
+          </button>
+        </div>
+        <div class="toast" id="copy-toast" data-testid="copy-toast"></div>
+      </section>
+
+      <!-- Honest implementation & boundary disclosure -->
+      <details class="audit">
+        <summary>📋 演示範圍與真實邊界說明（Real vs Simulated）</summary>
+        <ul>
+          <li><strong>真實運作功能：</strong>全部服務選項、2026 官網公開價即時試算、延長 0–9 隻硬性上限驗證、動態繁體廣東話預約摘要、<code>wa.me/85261623002?text=...</code> URL 編碼及一鍵複製。</li>
+          <li><strong>安全模擬部分：</strong>「預覽 WhatsApp 跳轉」按鈕於本演示模式僅打開模擬聊天視窗，絕不自動聯繫 NAIL ONLY 真實號碼；待商戶簽約啟用後才開啟直連跳轉。</li>
+          <li><strong>刻意未包含（MVP 邊界）：</strong>不含官方付費 WhatsApp API、不含實時日曆自動排班鎖位、不含客戶 CRM 後台、不含 AI 自動代覆客人訊息，亦不收集儲存任何終端客人個人資料。</li>
+          <li><strong>資料來源核對：</strong>僅採用 <code>https://nailonly.hk/</code> 2026 公開資訊；官網未列明之項目（如固定營業時間、改期罰則、客人評價）一律不虛構。</li>
+        </ul>
+      </details>
+    </main>
+
+    <!-- OWNER VIEW (FREE WHATSAPP BUSINESS TEMPLATES) -->
+    <main id="view-owner" class="hidden">
+      <section class="section" style="margin-top:12px;">
+        <div class="section-head">
+          <h2 class="section-title">NAIL ONLY 免費 WhatsApp Business 套件</h2>
+          <span class="section-badge">零月費 App 設定</span>
+        </div>
+        <p class="helper">配合官方免費版 <strong>WhatsApp Business App</strong>（毋須付費 API），做緊甲唔得閒覆機時自動分流客人到手機預約頁，收工一次過確認留位。</p>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <span class="tpl-title">1. 自動問候語（新客首訊自動回覆）</span>
+            <button type="button" class="copy-mini" data-copy-target="tpl-1">複製</button>
+          </div>
+          <div class="tpl-body" id="tpl-1">Hello 多謝查詢 NAIL ONLY 美甲工作室（荃灣地皇廣場 3 樓 368 號舖）✨
+本店採預約制，單色 Gel 甲價錢已包拆卸舊甲＋修甲＋修死皮～
+為免做緊客覆慢咗，可以先撳以下預約頁揀好項目、有無舊甲同心水時段，一鍵發返資料俾我哋，睇到會盡快覆你確認留位 🙏
+👉 [此處貼上貴店專屬預約頁連結]</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <span class="tpl-title">2. 忙碌／做緊客自動回覆</span>
+            <button type="button" class="copy-mini" data-copy-target="tpl-2">複製</button>
+          </div>
+          <div class="tpl-body" id="tpl-2">多謝 WhatsApp NAIL ONLY！美甲師而家做緊客唔方便即刻覆機 💅
+如果你想預約或來圖問價，可以先填預約頁並直接傳美甲參考圖過嚟，我哋做完呢位客會第一時間回覆確認空檔，唔好意思久等 🙏</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <span class="tpl-title">3. 快捷回覆 <code>/price</code>（價目與規則一鍵答）</span>
+            <button type="button" class="copy-mini" data-copy-target="tpl-3">複製</button>
+          </div>
+          <div class="tpl-body" id="tpl-3">NAIL ONLY 單色參考價（已包拆舊甲＋修甲＋修死皮）：
+• Soak Off 單色：$208
+• Hard Gel 單色：$238
+• 腳 Soak Off 單色：$298
+• 單獨拆甲（包修甲型）：$100
+• 指甲延長：$30/隻（不做十指延長）
+款甲歡迎直接發參考圖報價，建議預早傳圖方便備料～</div>
+        </div>
+
+        <div class="tpl-card">
+          <div class="tpl-head">
+            <span class="tpl-title">4. 快捷回覆 <code>/confirm</code>（確認留位回覆）</span>
+            <button type="button" class="copy-mini" data-copy-target="tpl-4">複製</button>
+          </div>
+          <div class="tpl-body" id="tpl-4">幫你確認留位啦 ✅
+日期／時間：[填入確認時間]
+項目：[填入項目]
+地址：荃灣大河道 10-20 號地皇廣場 3 樓 368 號舖（NAIL ONLY）
+到時見～如有改動請盡早 WhatsApp 通知我哋 🙏</div>
+        </div>
+
+        <div class="policy-note">
+          <strong>香港私隱合規提示（PDPO）：</strong>所有客人預約對話均只留在店主本人的 WhatsApp Business App 內，本預約頁為純前端靜態頁面，<strong>不經第三方伺服器、不記錄或複製任何客人資料至 AI 系統</strong>。
+        </div>
+        <div class="toast" id="owner-toast"></div>
+      </section>
+    </main>
+
+    <!-- Sticky bottom summary bar -->
+    <div class="sticky-bar" id="sticky-bar">
+      <div>
+        <div class="sticky-price-label" id="sticky-sub">SOAK OFF 單色美甲</div>
+        <div class="sticky-price-val" id="sticky-total" data-testid="sticky-total">HK$208</div>
+      </div>
+      <button type="button" class="sticky-cta" id="btn-jump-handoff" data-testid="btn-jump-handoff">
+        生成預約訊息 ↓
+      </button>
+    </div>
+  </div>
+
+  <!-- Safe simulated WhatsApp preview modal -->
+  <div class="modal-backdrop" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="modal-sheet">
+      <div class="wa-header">
+        <div>
+          <div class="wa-header-title" id="wa-modal-title">NAIL ONLY 美甲工作室</div>
+          <div class="wa-header-sub">+852 6162 3002（安全模擬預覽）</div>
+        </div>
+        <button type="button" class="wa-close" id="wa-modal-close" data-testid="wa-modal-close">關閉</button>
+      </div>
+      <div class="wa-body">
+        <div class="wa-system-pill">
+          🔒 安全演示模式：此預覽展示客人點擊連結後 WhatsApp 預填草稿效果，不會向商戶發出真實訊息。
+        </div>
+        <div class="wa-bubble" id="wa-modal-bubble" data-testid="wa-modal-bubble"></div>
+      </div>
+      <div class="wa-footer">
+        <span>正式交付版將直接喚起 WhatsApp App</span>
+        <button type="button" class="copy-mini" id="wa-modal-copy" data-testid="wa-modal-copy">複製文字</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SHOP_NAME = "NAIL ONLY 美甲工作室";
+      const SHOP_WA_E164 = "85261623002";
+
+      const SERVICES = [
+        {
+          id: "soak_off",
+          name: "SOAK OFF 單色美甲",
+          price: 208,
+          priceLabel: "HK$208",
+          subNote: "已包拆舊甲＋修甲＋修死皮",
+          desc: "官網 2026 公開價・已包拆卸舊甲＋修甲＋修死皮",
+          includesRemoval: true,
+          allowExt: true
+        },
+        {
+          id: "hard_gel",
+          name: "HARD GEL 單色美甲",
+          price: 238,
+          priceLabel: "HK$238",
+          subNote: "已包拆舊甲＋修甲＋修死皮",
+          desc: "官網 2026 公開價・着重修長甲形・已包拆卸舊甲＋修甲＋修死皮",
+          includesRemoval: true,
+          allowExt: true
+        },
+        {
+          id: "foot_soak_off",
+          name: "腳 SOAK OFF 單色美甲",
+          price: 298,
+          priceLabel: "HK$298",
+          subNote: "已包拆舊甲＋修甲＋修死皮",
+          desc: "官網 2026 公開價・足部單色美甲，已包拆舊甲＋修甲＋修死皮",
+          includesRemoval: true,
+          allowExt: false
+        },
+        {
+          id: "remove_only",
+          name: "單獨拆甲",
+          price: 100,
+          priceLabel: "HK$100",
+          subNote: "包修甲型",
+          desc: "官網 2026 公開價・純卸除舊甲並包修甲型",
+          includesRemoval: false,
+          allowExt: false
+        },
+        {
+          id: "custom_quote",
+          name: "來圖報價款甲（手繪花／暈染／法式／漸變等）",
+          price: null,
+          priceLabel: "來圖報價",
+          subNote: "請預早傳參考圖",
+          desc: "官網歡迎來圖報價；預早提供參考圖以便美甲師準備及報價",
+          includesRemoval: false,
+          allowExt: true
+        }
+      ];
+
+      const state = {
+        serviceId: "soak_off",
+        removal: "無舊甲（素甲）",
+        extCount: 0,
+        hasRefPhoto: false,
+        homeService: false,
+        date: "2026-12-30",
+        slot: "上午（11:00–13:00）",
+        name: "",
+        note: ""
+      };
+
+      const elServiceList = document.getElementById("service-list");
+      const elRemovalNote = document.getElementById("removal-policy-note");
+      const elExtBox = document.getElementById("extension-box");
+      const elExtHelper = document.getElementById("ext-helper");
+      const elExtCount = document.getElementById("ext-count");
+      const elExtMinus = document.getElementById("ext-minus");
+      const elExtPlus = document.getElementById("ext-plus");
+      const elMsgPreview = document.getElementById("msg-preview");
+      const elWaUrl = document.getElementById("wa-url-preview");
+      const elStickySub = document.getElementById("sticky-sub");
+      const elStickyTotal = document.getElementById("sticky-total");
+      const elToast = document.getElementById("copy-toast");
+      const elModal = document.getElementById("wa-modal");
+      const elModalBubble = document.getElementById("wa-modal-bubble");
+
+      function getCurrentService() {
+        return SERVICES.find(function (s) { return s.id === state.serviceId; }) || SERVICES[0];
+      }
+
+      function renderServices() {
+        elServiceList.innerHTML = "";
+        SERVICES.forEach(function (svc) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "service-card" + (svc.id === state.serviceId ? " selected" : "");
+          btn.setAttribute("data-service-id", svc.id);
+          btn.setAttribute("data-testid", "svc-" + svc.id);
+          btn.innerHTML =
+            '<div>' +
+              '<div class="service-name">' + svc.name + '</div>' +
+              '<div class="service-desc">' + svc.desc + '</div>' +
+            '</div>' +
+            '<div class="service-price">' + svc.priceLabel + '<small>' + svc.subNote + '</small></div>';
+          btn.addEventListener("click", function () {
+            state.serviceId = svc.id;
+            if (!svc.allowExt) {
+              state.extCount = 0;
+            }
+            if (svc.id === "remove_only") {
+              state.removal = "有舊 Gel 甲需拆卸";
+              syncRemovalButtons();
+            }
+            renderServices();
+            updateUI();
+          });
+          elServiceList.appendChild(btn);
+        });
+      }
+
+      function syncRemovalButtons() {
+        document.querySelectorAll("#removal-group .pill-btn").forEach(function (b) {
+          b.classList.toggle("selected", b.getAttribute("data-removal") === state.removal);
+        });
+      }
+
+      function computeTotalText(svc) {
+        const extFee = svc.allowExt ? state.extCount * 30 : 0;
+        if (svc.price === null) {
+          return extFee > 0 ? "來圖報價 + 延長 HK$" + extFee : "來圖報價";
+        }
+        const total = svc.price + extFee;
+        return "HK$" + total;
+      }
+
+      function buildBookingMessage() {
+        const svc = getCurrentService();
+        const extFee = svc.allowExt ? state.extCount * 30 : 0;
+        const lines = [];
+        lines.push("Hello " + SHOP_NAME + "，我想查詢預約美甲 💅");
+        lines.push("• 預約項目：" + svc.name + "（" + svc.priceLabel + "）");
+        lines.push("• 舊甲狀況：" + state.removal + (svc.includesRemoval ? "（單色價已包拆甲修死皮）" : ""));
+        if (svc.allowExt && state.extCount > 0) {
+          lines.push("• 指甲延長：" + state.extCount + " 隻（HK$" + extFee + "；依店規不做十指延長）");
+        } else if (svc.allowExt) {
+          lines.push("• 指甲延長：不需要");
+        }
+        if (state.hasRefPhoto) {
+          lines.push("• 參考款式圖：已備妥，稍後一併傳送參考圖");
+        }
+        if (state.homeService) {
+          lines.push("• 特別查詢：想查詢荃灣區上門美甲安排");
+        }
+        lines.push("• 參考預算：" + computeTotalText(svc) + "（最終以店方確認為準）");
+        lines.push("• 意向日期：" + (state.date || "待定"));
+        lines.push("• 意向時段：" + state.slot);
+        if (state.name.trim()) {
+          lines.push("• 客人稱呼：" + state.name.trim());
+        }
+        if (state.note.trim()) {
+          lines.push("• 備註：" + state.note.trim());
+        }
+        lines.push("請問呢個時段方便預約嗎？唔該晒 🙏");
+        return lines.join("\n");
+      }
+
+      function updateUI() {
+        const svc = getCurrentService();
+
+        // Removal note accuracy
+        if (svc.includesRemoval) {
+          elRemovalNote.textContent = "依官網公開說明：" + svc.name + "價錢已包拆卸舊甲＋修甲＋修死皮（+$0），勾選僅方便美甲師預留時間。";
+        } else if (svc.id === "remove_only") {
+          elRemovalNote.textContent = "已選「單獨拆甲（HK$100，包修甲型）」，無須重複收費。";
+        } else {
+          elRemovalNote.textContent = "來圖報價款甲的拆甲及細節，會由美甲師收到參考圖後一併確認報價。";
+        }
+
+        // Extension stepper state
+        elExtCount.textContent = String(state.extCount);
+        elExtBox.classList.toggle("disabled", !svc.allowExt);
+        elExtMinus.disabled = !svc.allowExt || state.extCount <= 0;
+        elExtPlus.disabled = !svc.allowExt || state.extCount >= 9;
+        if (!svc.allowExt) {
+          elExtHelper.textContent = "目前選擇的服務不適用手指延長";
+        } else if (state.extCount >= 9) {
+          elExtHelper.textContent = "已達上限 9 隻（依官網公開規則：不做十指延長）";
+        } else {
+          elExtHelper.textContent = "官網規則：HK$30／隻，不做十指延長（上限 9 隻）";
+        }
+
+        const msg = buildBookingMessage();
+        const waUrl = "https://wa.me/" + SHOP_WA_E164 + "?text=" + encodeURIComponent(msg);
+
+        elMsgPreview.textContent = msg;
+        elWaUrl.textContent = waUrl;
+        elModalBubble.textContent = msg;
+
+        elStickySub.textContent = svc.name + (state.extCount > 0 ? " + 延長" + state.extCount + "隻" : "");
+        elStickyTotal.textContent = computeTotalText(svc);
+      }
+
+      function copyText(text, toastEl, label) {
+        function showDone() {
+          toastEl.textContent = "✅ " + label;
+          toastEl.classList.add("show");
+          setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showDone).catch(function () {
+            fallbackCopy(text);
+            showDone();
+          });
+        } else {
+          fallbackCopy(text);
+          showDone();
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind removal buttons
+      document.querySelectorAll("#removal-group .pill-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.removal = btn.getAttribute("data-removal");
+          syncRemovalButtons();
+          updateUI();
+        });
+      });
+
+      // Bind extension stepper
+      elExtMinus.addEventListener("click", function () {
+        if (state.extCount > 0) {
+          state.extCount -= 1;
+          updateUI();
+        }
+      });
+      elExtPlus.addEventListener("click", function () {
+        const svc = getCurrentService();
+        if (svc.allowExt && state.extCount < 9) {
+          state.extCount += 1;
+          updateUI();
+        }
+      });
+
+      // Bind checkboxes & inputs
+      document.getElementById("chk-ref-photo").addEventListener("change", function (e) {
+        state.hasRefPhoto = e.target.checked;
+        updateUI();
+      });
+      document.getElementById("chk-home-service").addEventListener("change", function (e) {
+        state.homeService = e.target.checked;
+        updateUI();
+      });
+      document.getElementById("input-date").addEventListener("change", function (e) {
+        state.date = e.target.value;
+        updateUI();
+      });
+      document.querySelectorAll("#slot-group .pill-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.slot = btn.getAttribute("data-slot");
+          document.querySelectorAll("#slot-group .pill-btn").forEach(function (b) {
+            b.classList.toggle("selected", b === btn);
+          });
+          updateUI();
+        });
+      });
+      document.getElementById("input-name").addEventListener("input", function (e) {
+        state.name = e.target.value;
+        updateUI();
+      });
+      document.getElementById("input-note").addEventListener("input", function (e) {
+        state.note = e.target.value;
+        updateUI();
+      });
+
+      // Jump to handoff section
+      document.getElementById("btn-jump-handoff").addEventListener("click", function () {
+        document.getElementById("handoff-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Copy & Safe WhatsApp modal
+      document.getElementById("btn-copy-msg").addEventListener("click", function () {
+        copyText(buildBookingMessage(), elToast, "已複製預約訊息文字！");
+      });
+      document.getElementById("btn-sim-wa").addEventListener("click", function () {
+        elModal.classList.add("open");
+      });
+      document.getElementById("wa-modal-close").addEventListener("click", function () {
+        elModal.classList.remove("open");
+      });
+      elModal.addEventListener("click", function (e) {
+        if (e.target === elModal) elModal.classList.remove("open");
+      });
+      document.getElementById("wa-modal-copy").addEventListener("click", function () {
+        copyText(buildBookingMessage(), elToast, "已從模擬視窗複製預約訊息！");
+        elModal.classList.remove("open");
+      });
+
+      // Mode switching
+      const tabCustomer = document.getElementById("tab-customer");
+      const tabOwner = document.getElementById("tab-owner");
+      const viewCustomer = document.getElementById("view-customer");
+      const viewOwner = document.getElementById("view-owner");
+      const stickyBar = document.getElementById("sticky-bar");
+
+      tabCustomer.addEventListener("click", function () {
+        tabCustomer.classList.add("active");
+        tabOwner.classList.remove("active");
+        tabCustomer.setAttribute("aria-selected", "true");
+        tabOwner.setAttribute("aria-selected", "false");
+        viewCustomer.classList.remove("hidden");
+        viewOwner.classList.add("hidden");
+        stickyBar.classList.remove("hidden");
+      });
+      tabOwner.addEventListener("click", function () {
+        tabOwner.classList.add("active");
+        tabCustomer.classList.remove("active");
+        tabOwner.setAttribute("aria-selected", "true");
+        tabCustomer.setAttribute("aria-selected", "false");
+        viewOwner.classList.remove("hidden");
+        viewCustomer.classList.add("hidden");
+        stickyBar.classList.add("hidden");
+      });
+
+      // Owner template copy buttons
+      const ownerToast = document.getElementById("owner-toast");
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const targetId = btn.getAttribute("data-copy-target");
+          const el = document.getElementById(targetId);
+          if (el) {
+            copyText(el.textContent, ownerToast, "已複製店方話術模板！");
+          }
+        });
+      });
+
+      renderServices();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
